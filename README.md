@@ -136,6 +136,10 @@ transcription models are downloaded once from Hugging Face on first use.
 Draftwright is closed source. It is free to download and use under the terms in
 [LICENSE.md](LICENSE.md).
 
+This repository holds two files from the app for reference: its build configuration,
+[electron.vite.config.ts](electron.vite.config.ts), and its release check,
+[scripts/release-check.mjs](scripts/release-check.mjs). The rest of the source is private.
+
 ## Feedback
 
 Please open an issue on this repository for bugs or feature requests.
