@@ -13,7 +13,7 @@ those to the model, and applies your style rules to the result.
 
 ## Tech stack
 
-- Electron app written in TypeScript, with a React front end.
+- Electron app written in TypeScript, with a React front end, built with electron-vite.
 - Each book is a single SQLite database file. The app's settings are a second SQLite file.
 - API keys are stored in the operating system keychain.
 - Anthropic is accessed through the Messages API, OpenAI and xAI through the Responses API, and
