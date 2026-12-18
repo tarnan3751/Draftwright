@@ -1,25 +1,72 @@
-# Draftwright
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/logo-dark.svg">
+    <img src="docs/media/logo-light.svg" alt="Draftwright" width="440">
+  </picture>
+</p>
 
-Draftwright is a desktop app for writing novels with AI assistance. It runs on macOS and Windows.
-Books are stored as files on your computer. You connect it to the model provider of your choice
-(Anthropic, Google, OpenAI or xAI) using your own API key, or to a local model served by LM Studio
-or Ollama.
+<p align="center">
+  A desktop app for writing novels. Your book stays in a file on your computer,<br>
+  and an AI model is involved only if you connect one.
+</p>
 
-The app is built around a simple idea: the model should have the same information about your book
-that you do. You maintain the characters, places and events in a Story Bible, the structure in an
-Outline, and your style in a set of samples. When you ask for a draft, a rewrite or a check,
+<p align="center">
+  <a href="../../releases/latest"><b>Download for macOS or Windows</b></a>
+  &nbsp;·&nbsp;
+  <a href="#walkthrough">Walkthrough video</a>
+  &nbsp;·&nbsp;
+  <a href="#how-it-is-built">How it is built</a>
+</p>
+
+![Typing a sentence in focus mode, then opening the Context and Generate panels](docs/media/hero.gif)
+
+Draftwright is a writing app for macOS and Windows. Each book is one file that holds the
+manuscript, the outline, your notes on characters and places, your research, and the full history
+of changes.
+
+It works without an AI model. If you want one, you bring your own: an API key for Anthropic,
+Google, OpenAI or xAI, or a local model served by LM Studio or Ollama.
+
+The AI features are built around a simple idea: the model should have the same information about
+your book that you do. You keep the characters, places and events in a Story Bible, the structure
+in an Outline, and your style in a set of samples. When you ask for a draft, a rewrite or a check,
 Draftwright selects the parts of that material that are relevant to the current scene, sends only
 those to the model, and applies your style rules to the result.
 
-## Tech stack
+## Screenshots
 
-- Electron app written in TypeScript, with a React front end, built with electron-vite.
-- Each book is a single SQLite database file. The app's settings are a second SQLite file.
-- API keys are stored in the operating system keychain.
-- Anthropic is accessed through the Messages API, OpenAI and xAI through the Responses API, and
-  Google through the Gemini API, each via the vendor's official SDK. Local servers are accessed
-  through the OpenAI-compatible chat API, which covers LM Studio, Ollama, llama.cpp and vLLM.
-- Proofreading, semantic search, transcription and OCR all run locally on your machine.
+| | |
+| --- | --- |
+| ![The Write screen](docs/media/screenshots/write.png) | ![Focus mode](docs/media/screenshots/focus-mode.png) |
+| The Write screen, with your scenes on the left and the current scene's beats on the right. | Focus mode hides everything except the page. |
+| ![The Context panel](docs/media/screenshots/context.png) | ![A timeline in the Story Bible](docs/media/screenshots/timeline.png) |
+| The Context panel shows what would be sent to the model for this scene. | A timeline in the Story Bible. |
+| ![The References library](docs/media/screenshots/references.png) | ![The Proofread report](docs/media/screenshots/proofread.png) |
+| A video in the References library, with its caption and marked frames. | The proofreader's report for the whole book. |
+| ![Chat with tool calls listed](docs/media/screenshots/chat.png) | ![Two versions compared](docs/media/screenshots/versions.png) |
+| A chat reply, with the lookups and edits the model made listed under it. | Two versions of a scene compared. |
+
+There is also a [light appearance](docs/media/screenshots/light.png).
+
+The screenshots show the sample book that ships with the app, *The Monkey's Paw* by W. W. Jacobs.
+
+## Walkthrough
+
+[Download the walkthrough video](docs/media/walkthrough.mp4?raw=true) (about a minute and a half, 3.5 MB).
+
+## With and without a model
+
+| Works with no model | Needs a model |
+| --- | --- |
+| Writing, the outline, the Story Bible and timelines | Drafting a scene from its beats |
+| Proofreading: spelling, grammar and your own style rules | Rewriting, continuing, expanding or shortening a passage |
+| Version history, with compare and revert | Chat about the book, with lookups and edits |
+| Import, and export to Markdown, DOCX, EPUB, PDF and others | A second proofreading pass |
+| References, including OCR and transcription | Descriptions of images and summaries of documents |
+| Search by meaning | |
+
+Search and transcription use models that run on your machine. They are downloaded once, the first
+time you use them.
 
 ## Features
 
@@ -111,15 +158,86 @@ complete sample book, *The Monkey's Paw* by W. W. Jacobs.
 
 ## Installation
 
-Download the latest version from the [Releases](../../releases) page. Builds are available for
-macOS (Apple silicon and Intel) and Windows.
+Download the latest version from the [Releases](../../releases/latest) page. Builds are available
+for macOS (Apple silicon and Intel) and Windows.
 
 The installers are not code-signed yet, so the operating system will show a warning on first
-launch. On macOS, right-click the app and choose Open, or allow it under System Settings → Privacy
-& Security. On Windows, click "More info" and then "Run anyway".
+launch.
 
-After installing, open Settings and add an API key for your provider, or point the local endpoint
-at LM Studio or Ollama. The Help button on the Home screen is a good place to start.
+- **macOS:** try to open the app once, then go to System Settings > Privacy & Security and click
+  Open Anyway. On macOS 14 and earlier you can right-click the app and choose Open instead.
+- **Windows:** click "More info" and then "Run anyway".
+
+No setup is needed to start writing. To use a model, open Settings and add an API key for your
+provider, or point the local endpoint at LM Studio or Ollama. The Help button on the Home screen
+opens the sample book and a guided tour, which is a good place to start.
+
+## How it is built
+
+- Electron app written in TypeScript, with a React front end, built with electron-vite.
+- Each book is a single SQLite database file. The app's settings are a second SQLite file.
+- API keys are encrypted using the operating system keychain, and only the main process reads them.
+- Anthropic is accessed through the Messages API, OpenAI and xAI through the Responses API, and
+  Google through the Gemini API, each via the vendor's official SDK. Local servers are accessed
+  through the OpenAI-compatible chat API, which covers LM Studio, Ollama, llama.cpp and vLLM.
+- Proofreading, semantic search, transcription and OCR all run locally on your machine.
+
+```mermaid
+flowchart TB
+  subgraph renderer["Renderer process"]
+    ui["React interface"]
+    proof["Proofreader (web worker)"]
+  end
+
+  bridge["Preload bridge: 290 typed routes"]
+
+  subgraph main["Main process"]
+    handlers["Route handlers"]
+    gen["Generation"]
+    data["Data layer"]
+  end
+
+  workers["Utility processes:<br/>embeddings, file readers and OCR,<br/>speech to text"]
+  providers["Anthropic, Google, OpenAI, xAI,<br/>or a local server"]
+  appfile[("App file:<br/>settings, book list")]
+  bookfile[("One file per book")]
+
+  ui --- proof
+  ui --> bridge --> handlers
+  handlers --> gen --> providers
+  handlers --> data
+  data --> appfile
+  data --> bookfile
+  handlers --> workers
+```
+
+The interface has no direct access to the database or the API keys. It calls the main process
+through a typed bridge, and the main process is the only part that reads the book files or talks
+to a model provider. Work that would block it runs elsewhere: the proofreader in a web worker, and
+embeddings, file reading and transcription each in a process of their own.
+
+| | |
+| --- | --- |
+| App code | 110,500 lines of TypeScript in 643 files |
+| Unit tests | 3,704 tests in 303 files |
+| Other checks | 29 database probes, and an end-to-end run that drives the real app |
+| Routes between interface and main process | 290 |
+| Database | 58 tables and 106 triggers in the sample book's file |
+| History | 1,413 commits between May and November 2026 |
+
+The test code and test harness together are larger than the app: about 121,000 lines against
+110,500.
+
+Draftwright is developed with Claude Code. I decide what gets built and how it should behave.
+Coding agents plan, write and review each change, and nothing lands until the type checker, the
+linter, the unit tests and the affected probes pass.
+
+Three parts took more design work than the rest and are written up in
+[docs/engineering.md](docs/engineering.md):
+
+1. [Version history for tables created at run time](docs/engineering.md#1-version-history-for-tables-created-at-run-time)
+2. [One code path for four model APIs](docs/engineering.md#2-one-code-path-for-four-model-apis)
+3. [Letting the model edit the book](docs/engineering.md#3-letting-the-model-edit-the-book)
 
 ## Data storage
 
