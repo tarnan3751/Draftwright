@@ -6,8 +6,7 @@
 </p>
 
 <p align="center">
-  A desktop app for writing novels. Your book stays in a file on your computer,<br>
-  and an AI model is involved only if you connect one.
+  A desktop app for writing novels. Your book is a file on your computer, and AI is optional.
 </p>
 
 <p align="center">
@@ -20,18 +19,14 @@
 
 ![Typing a sentence in focus mode, then opening the Context and Generate panels](docs/media/hero.gif)
 
-Draftwright is a writing app for macOS and Windows. Each book is one file that holds the
-manuscript, the outline, your notes on characters and places, your research, and the full history
-of changes.
+Draftwright is a writing app for macOS and Windows. Each book is a single file that holds the
+manuscript, your notes and research, and the full history of changes.
 
-It works without an AI model. If you want one, you bring your own: an API key for Anthropic,
-Google, OpenAI or xAI, or a local model served by LM Studio or Ollama.
+To use the AI features, add your own API key for Anthropic, Google, OpenAI or xAI, or connect a
+local model through LM Studio or Ollama. Everything else works without one.
 
-The AI features are built around a simple idea: the model should have the same information about
-your book that you do. You keep the characters, places and events in a Story Bible, the structure
-in an Outline, and your style in a set of samples. When you ask for a draft, a rewrite or a check,
-Draftwright selects the parts of that material that are relevant to the current scene, sends only
-those to the model, and applies your style rules to the result.
+When you use a model, Draftwright sends it the parts of your Story Bible, outline and style
+samples that apply to the scene you are working on.
 
 ## Screenshots
 
@@ -46,9 +41,9 @@ those to the model, and applies your style rules to the result.
 | ![Chat with tool calls listed](docs/media/screenshots/chat.png) | ![Two versions compared](docs/media/screenshots/versions.png) |
 | A chat reply, with the lookups and edits the model made listed under it. | Two versions of a scene compared. |
 
-There is also a [light appearance](docs/media/screenshots/light.png).
+A [light theme](docs/media/screenshots/light.png) is also available.
 
-The screenshots show the sample book that ships with the app, *The Monkey's Paw* by W. W. Jacobs.
+The screenshots show the sample book that comes with the app, *The Monkey's Paw* by W. W. Jacobs.
 
 ## Walkthrough
 
@@ -56,131 +51,113 @@ The screenshots show the sample book that ships with the app, *The Monkey's Paw*
 
 ## With and without a model
 
-| Works with no model | Needs a model |
+| Works without a model | Needs a model |
 | --- | --- |
-| Writing, the outline, the Story Bible and timelines | Drafting a scene from its beats |
-| Proofreading: spelling, grammar and your own style rules | Rewriting, continuing, expanding or shortening a passage |
-| Version history, with compare and revert | Chat about the book, with lookups and edits |
-| Import, and export to Markdown, DOCX, EPUB, PDF and others | A second proofreading pass |
-| References, including OCR and transcription | Descriptions of images and summaries of documents |
-| Search by meaning | |
+| Writing, outlining and the Story Bible | Drafting a scene from its beats |
+| Proofreading | Rewriting or continuing a passage |
+| Version history | Chat about the book |
+| Import and export | A second proofreading pass |
+| References, with OCR and transcription | Image descriptions and document summaries |
+| Semantic search | |
 
-Search and transcription use models that run on your machine. They are downloaded once, the first
-time you use them.
+Search, OCR and transcription run on your computer.
 
 ## Features
 
 ### Write
 
-The editor is built on TipTap. Each scene shows its beats next to the prose, tracks its word count
-against the target set in the outline, and autosaves. Side panels show the context that will be
-sent to the model, a chat about the scene, attached references, the generator and the proofreader.
-You can select a passage and have it rewritten, continued, expanded or shortened in your style.
+The editor shows a scene's beats beside the prose and tracks the word count against the scene's
+target. Focus mode hides everything except the page. You can select a passage and have a model
+rewrite, continue, expand or shorten it.
 
-Manuscripts can be imported from Markdown and exported to Markdown, plain text, HTML, DOCX, EPUB
-or PDF.
+You can import a manuscript from Markdown and export to Markdown, plain text, HTML, DOCX, EPUB or
+PDF.
 
 ### Outline
 
-The outline is a tree of acts, chapters, scenes and beats, reordered by drag and drop. Each node
-has a summary, a purpose, a word target, a point of view and a draft status. Setups can be linked
-to their payoffs, and any node can be linked to the Story Bible entries and events it involves.
+The outline is a tree of acts, chapters, scenes and beats that you rearrange by dragging. Each part
+can have a summary, a word target and a draft status, and setups can be linked to their payoffs.
 
 ### Story Bible
 
-The Story Bible stores characters, places, factions, items and any custom entry types you define,
-with user-defined fields. Events can be linked to any entry. Timelines come in three types:
-ordered, relative and dated.
+The Story Bible holds your characters, places, factions and items, plus any entry types you add.
+Events can be linked to entries and placed on timelines.
 
 ### Style
 
-A style anchor (a sample of your own prose), a voice definition for each character, and a banlist
-of phrases the model must not use. The anchor and voices are included in every generation request.
-The banlist is enforced by the model and checked again by the proofreader.
+You give Draftwright a sample of your own prose, a voice for each character and a list of banned
+phrases. All three are sent with every generation request, and the proofreader checks the result
+for banned phrases.
 
-### Context assembly
+### Context
 
-Before each request, Draftwright builds a graph of the book and selects what the current scene
-needs: linked entries, preceding events, chapter synopses, the scene's beats, and related passages
-found by semantic search. Semantic search uses embeddings computed locally with EmbeddingGemma 2
-running on ONNX Runtime, which supports text, images and audio. Voyage AI can be used instead if
-you prefer a hosted embedding service. Token counts are measured with the GPT tokenizer so that
-context budgets are accurate.
+Before each request, Draftwright selects the material the current scene needs, such as linked
+Story Bible entries and related passages found by semantic search. The Context panel shows what
+will be sent and how many tokens it uses.
 
 ### Generate
 
-Scene generation runs in multiple passes: a draft from the beats, a consistency check against the
-bible and the outline, and a revision in your style. Each pass can be routed to a different
-provider, model tier and effort level, with a fallback. Every pass's output is stored, and nothing
-is written into the scene until you apply it.
+Generation runs in several passes. A draft is written from the scene's beats, checked against the
+Story Bible and outline, and then revised in your style. Each pass can use a different provider
+and model. Nothing is written into the scene until you apply the result.
 
-Draftwright reads each provider's model list directly, including the effort levels each model
-supports and its retirement date where the provider publishes one. Settings warns you when a model
-you are using is being retired or is no longer listed, and suggests a replacement.
+Draftwright reads each provider's current model list, and Settings warns you when a model you use
+is being retired.
 
 ### Proofread
 
-The proofreader runs entirely on your machine. Spelling uses Hunspell dictionaries for British,
-American, Canadian and Australian English. Grammar is checked by Harper (compiled to WebAssembly).
-A part-of-speech tagger detects point-of-view slips and constructions your style rules prohibit.
-A phonetic comparison flags character names that sound too similar. Additional rules cover banned
-phrases, dialogue tags and pacing statistics. A cleanup pass normalizes quotation marks, dashes and
-spacing.
+The proofreader checks spelling, grammar and your style rules, and flags character names that
+sound too alike. It runs on your computer and supports British, American, Canadian and Australian
+English.
 
-Optionally, a model can review the scene as well. Its findings are presented individually for you
-to accept or reject.
+A model can also review the scene. You accept or reject each of its suggestions.
 
 ### References
 
-The References library holds research material attached to Story Bible entries and scenes.
-Supported formats are PDF, DOCX, EPUB, HTML, ODT, RTF and plain text, plus images including HEIC
-and TIFF. Scanned pages are processed with OCR using the PP-OCRv5 models. Audio recordings are
-transcribed locally with Whisper. Videos are analyzed by both audio and picture: frames are
-captured at scene changes, and you can mark additional moments. All of this is readable by the
-model and searchable by meaning.
+The References library stores your research and links it to Story Bible entries and scenes. It
+reads documents (PDF, Word, EPUB and others), images, audio and video. Scanned pages go through
+OCR and recordings are transcribed, so everything can be searched and read by the model.
 
 ### Chat
 
-A chat interface for discussing the book with the model. Conversations can branch at any point.
-The model can look up information in the bible, outline and prose, and, if you enable it, make
-edits that can be reverted in a single step. Anthropic's prompt caching is used to avoid resending
-unchanged context. Model reasoning is stored alongside each reply.
+You can ask a model questions about your book, and it can look things up anywhere in it. If you
+allow it, it can also make edits, and each reply's edits can be undone in one step. Conversations
+can be branched at any message.
 
 ### Versions
 
-Every change to the book's database is recorded through database triggers. You can view any
-earlier state of a scene, entry or outline, compare it with the current version, and revert.
-
-### Home
-
-Home lists your books and provides manuscript import. The Help button starts a guided tour using a
-complete sample book, *The Monkey's Paw* by W. W. Jacobs.
+Every change to a book is recorded. You can open an earlier version of anything in the book,
+compare it with the current one and restore it.
 
 ## Installation
 
-Download the latest version from the [Releases](../../releases/latest) page. Builds are available
-for macOS (Apple silicon and Intel) and Windows.
+Download the latest version from the [Releases](../../releases/latest) page. There are builds for
+macOS (Apple silicon and Intel) and Windows.
 
-The installers are not code-signed yet, so the operating system will show a warning on first
-launch.
+The installers are not code-signed yet, so your operating system will warn you the first time you
+open the app.
 
 - **macOS:** try to open the app once, then go to System Settings > Privacy & Security and click
   Open Anyway. On macOS 14 and earlier you can right-click the app and choose Open instead.
-- **Windows:** click "More info" and then "Run anyway".
+- **Windows:** click "More info", then "Run anyway".
 
-No setup is needed to start writing. To use a model, open Settings and add an API key for your
-provider, or point the local endpoint at LM Studio or Ollama. The Help button on the Home screen
-opens the sample book and a guided tour, which is a good place to start.
+You can start writing right away. To use a model, open Settings and add an API key, or point the
+local endpoint at LM Studio or Ollama. The Help button on the Home screen opens a guided tour that
+uses the sample book.
 
 ## How it is built
 
-- Electron app written in TypeScript, with a React front end, built with electron-vite.
-- Each book is a single SQLite database file. The app's settings are a second SQLite file.
-- API keys are encrypted using the operating system keychain, and only the main process reads them.
-- Anthropic is accessed through the Messages API, OpenAI and xAI through the Responses API, and
-  Google through the Gemini API, each via the vendor's official SDK. Local servers are accessed
-  through the OpenAI-compatible chat API, which covers LM Studio, Ollama, llama.cpp and vLLM.
-- Proofreading, semantic search, transcription and OCR all run locally on your machine.
+- Built with Electron, TypeScript and React, using electron-vite.
+- Each book is a SQLite database file. App settings are stored in a second SQLite file.
+- API keys are encrypted with the operating system keychain and read only by the main process.
+- Anthropic, OpenAI, xAI and Google are called through their official SDKs. Local servers such as
+  LM Studio, Ollama, llama.cpp and vLLM are called through the OpenAI-compatible chat API.
+- Token counts use the GPT tokenizer. They are exact for OpenAI models and estimates for other
+  providers.
+- Prompt caching is on by default, which lowers the cost of sending the same context again.
+- Other libraries: TipTap (editor), Hunspell dictionaries and Harper (spelling and grammar),
+  PP-OCRv5 (OCR), Whisper (transcription) and EmbeddingGemma 2 on ONNX Runtime (semantic search).
+  Voyage AI can be used for search instead.
 
 ```mermaid
 flowchart TB
@@ -212,28 +189,27 @@ flowchart TB
 ```
 
 The interface has no direct access to the database or the API keys. It calls the main process
-through a typed bridge, and the main process is the only part that reads the book files or talks
-to a model provider. Work that would block it runs elsewhere: the proofreader in a web worker, and
-embeddings, file reading and transcription each in a process of their own.
+through a typed bridge, and only the main process reads book files or contacts a model provider.
+Slower work runs outside the main process. The proofreader runs in a web worker, and embeddings,
+file reading and transcription each run in a separate process.
 
 | | |
 | --- | --- |
 | App code | 110,500 lines of TypeScript in 643 files |
 | Unit tests | 3,704 tests in 303 files |
-| Other checks | 29 database probes, and an end-to-end run that drives the real app |
-| Routes between interface and main process | 290 |
-| Database | 58 tables and 106 triggers in the sample book's file |
-| History | 1,413 commits between May and November 2026 |
+| Integration tests | 29 database test scripts and an end-to-end run of the built app |
+| Routes between the interface and the main process | 290 |
+| Database | 58 tables and 106 triggers in the sample book |
+| Commits | 1,413 between May and November 2026 |
 
-The test code and test harness together are larger than the app: about 121,000 lines against
-110,500.
+The tests and test harness together are larger than the app, at about 121,000 lines.
 
-Draftwright is developed with Claude Code. I decide what gets built and how it should behave.
-Coding agents plan, write and review each change, and nothing lands until the type checker, the
-linter, the unit tests and the affected probes pass.
+Draftwright is built with Claude Code. I set the requirements and make the product decisions.
+Agents write and review the code, and every change has to pass type checking, linting and the
+tests before it is merged.
 
-Three parts took more design work than the rest and are written up in
-[docs/engineering.md](docs/engineering.md):
+Three parts of the app took the most design work. They are described in the
+[engineering notes](docs/engineering.md):
 
 1. [Version history for tables created at run time](docs/engineering.md#1-version-history-for-tables-created-at-run-time)
 2. [One code path for four model APIs](docs/engineering.md#2-one-code-path-for-four-model-apis)
@@ -241,23 +217,22 @@ Three parts took more design work than the rest and are written up in
 
 ## Data storage
 
-All data is kept in a local folder: `~/Library/Application Support/ai-writer/` on macOS and
-`%APPDATA%\ai-writer\` on Windows. It contains one file for the app and one file per book. To back
-up, copy the folder.
+All data is stored in one folder: `~/Library/Application Support/ai-writer/` on macOS and
+`%APPDATA%\ai-writer\` on Windows. It holds one file for the app and one file per book. To back up
+your work, copy the folder.
 
-Text is sent only to the model provider you configure, and only the portion required for the
-current task. The models used for search, transcription and OCR run locally. The search and
-transcription models are downloaded once from Hugging Face on first use.
+Your text is sent only to the model provider you set up, and only the parts needed for a request.
+The search and transcription models are downloaded from Hugging Face the first time you use them.
 
 ## License
 
 Draftwright is closed source. It is free to download and use under the terms in
 [LICENSE.md](LICENSE.md).
 
-This repository holds two files from the app for reference: its build configuration,
-[electron.vite.config.ts](electron.vite.config.ts), and its release check,
+Two files from the app are published here for reference: the build configuration,
+[electron.vite.config.ts](electron.vite.config.ts), and the release check,
 [scripts/release-check.mjs](scripts/release-check.mjs). The rest of the source is private.
 
 ## Feedback
 
-Please open an issue on this repository for bugs or feature requests.
+To report a bug or request a feature, open an issue on this repository.
