@@ -14,7 +14,7 @@
   &nbsp;·&nbsp;
   <a href="#walkthrough">Walkthrough video</a>
   &nbsp;·&nbsp;
-  <a href="#how-it-is-built">How it is built</a>
+  <a href="#how-its-built">How it's built</a>
 </p>
 
 ![Typing a sentence in focus mode, then opening the Context and Generate panels](docs/media/hero.gif)
@@ -145,7 +145,7 @@ You can start writing right away. To use a model, open Settings and add an API k
 local endpoint at LM Studio or Ollama. The Help button on the Home screen opens a guided tour that
 uses the sample book.
 
-## How it is built
+## How it's built
 
 - Built with Electron, TypeScript and React, using electron-vite.
 - Each book is a SQLite database file. App settings are stored in a second SQLite file.
@@ -204,9 +204,10 @@ file reading and transcription each run in a separate process.
 
 The tests and test harness together are larger than the app, at about 121,000 lines.
 
-Draftwright is built with Claude Code. I set the requirements and make the product decisions.
-Agents write and review the code, and every change has to pass type checking, linting and the
-tests before it is merged.
+I designed Draftwright and built it with Claude Code over about six months. The design docs record
+more than 400 decisions I made about how the app works, and Claude writes the code from them. Each
+change is reviewed by a second agent and has to pass the tests before it is merged. I read the code
+and test each release by hand.
 
 Three parts of the app took the most design work. They are described in the
 [engineering notes](docs/engineering.md):
